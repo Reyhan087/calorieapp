@@ -26,10 +26,10 @@ export default function DetailDiet() {
         </div>
         <h1 className="mt-3 text-[30px] font-extrabold leading-tight">{a.namaPanjang}</h1>
         <p className="mt-2 max-w-[60ch] text-[16px] text-white/75">{a.ringkas}</p>
-        <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-white/10 pt-5">
-          <div><dt className="text-[13px] text-white/60">Skor kecocokan</dt><dd className="num text-[26px] font-extrabold text-signal">{Math.round(a.skor * 100)}<span className="text-[15px] font-semibold text-white/50">/100</span></dd></div>
-          <div><dt className="text-[13px] text-white/60">Kalori/hari</dt><dd className="num text-[26px] font-extrabold">{angka(a.rencana.rataKalori)}</dd></div>
-          <div><dt className="text-[13px] text-white/60">Biaya/hari</dt><dd className="num text-[26px] font-extrabold">{rupiahK(a.rencana.rataHarga)}</dd></div>
+        <dl className="mt-6 grid grid-cols-3 gap-3 sm:gap-4 border-t border-white/10 pt-5">
+          <div className="min-w-0"><dt className="text-[12px] sm:text-[13px] text-white/60">Skor kecocokan</dt><dd className="num whitespace-nowrap text-[21px] sm:text-[26px] font-extrabold text-signal">{Math.round(a.skor * 100)}<span className="text-[15px] font-semibold text-white/50">/100</span></dd></div>
+          <div className="min-w-0"><dt className="text-[12px] sm:text-[13px] text-white/60">Kalori/hari</dt><dd className="num whitespace-nowrap text-[21px] sm:text-[26px] font-extrabold">{angka(a.rencana.rataKalori)}</dd></div>
+          <div className="min-w-0"><dt className="text-[12px] sm:text-[13px] text-white/60">Biaya/hari</dt><dd className="num whitespace-nowrap text-[21px] sm:text-[26px] font-extrabold">{rupiahK(a.rencana.rataHarga)}</dd></div>
         </dl>
         {!aktif && <Btn variant="signal" size="lg" className="mt-6 w-full sm:w-auto" onClick={() => { st.pilihDiet(kode, st.hasil.ranking[0].kode); nav('/app/rencana') }}>Pilih diet ini & buat rencana minggu ini</Btn>}
       </section>

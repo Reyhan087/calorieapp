@@ -25,10 +25,10 @@ export default function Belanja() {
       <Link to="/app/rencana" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand"><ArrowLeft size={18} /> Rencana makan</Link>
       <header className="rounded-3xl bg-ink p-6 text-white">
         <h1 className="text-[28px] font-extrabold">Daftar belanja 7 hari</h1>
-        <div className="mt-4 grid grid-cols-3 gap-4">
-          <div><div className="text-[13px] text-white/60">Perkiraan total</div><div className="num text-[24px] font-extrabold text-signal">{rupiahK(data.total)}</div></div>
-          <div><div className="text-[13px] text-white/60">Per hari</div><div className="num text-[24px] font-extrabold">{rupiahK(data.total / 7)}</div></div>
-          <div><div className="text-[13px] text-white/60">Belum dibeli</div><div className="num text-[24px] font-extrabold">{rupiahK(sisa)}</div></div>
+        <div className="mt-4 grid grid-cols-3 gap-3 sm:gap-4">
+          <div className="min-w-0"><div className="text-[12px] sm:text-[13px] text-white/60">Perkiraan total</div><div className="num whitespace-nowrap text-[16px] min-[380px]:text-[19px] sm:text-[24px] font-extrabold text-signal">{rupiahK(data.total)}</div></div>
+          <div className="min-w-0"><div className="text-[12px] sm:text-[13px] text-white/60">Per hari</div><div className="num whitespace-nowrap text-[16px] min-[380px]:text-[19px] sm:text-[24px] font-extrabold">{rupiahK(data.total / 7)}</div></div>
+          <div className="min-w-0"><div className="text-[12px] sm:text-[13px] text-white/60">Belum dibeli</div><div className="num whitespace-nowrap text-[16px] min-[380px]:text-[19px] sm:text-[24px] font-extrabold">{rupiahK(sisa)}</div></div>
         </div>
         <div className="mt-4 h-2 rounded-full bg-white/10"><div className="h-2 rounded-full bg-signal transition-[width]" style={{ width: `${(sudah.length / semua.length) * 100}%` }} /></div>
         <p className="mt-2 text-[14px] text-white/60">{sudah.length} dari {semua.length} bahan sudah dibeli</p>
